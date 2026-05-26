@@ -1,0 +1,13 @@
+from __future__ import annotations
+
+from typing import Protocol
+
+from inscard.modules.board.internal.domain.aggregates import Card
+from inscard.modules.core.public import Id
+
+
+class CardRepository(Protocol):
+    async def add(self, card: Card) -> None: ...
+    async def update(self, card: Card) -> None: ...
+    async def get(self, card_id: Id) -> Card | None: ...
+    async def list_for_sprint(self, sprint_id: Id) -> list[Card]: ...
